@@ -1,0 +1,36 @@
+# drift-pre-commit — pre-commit hooks for drift-analyzer
+# https://github.com/mick-gsk/drift-pre-commit
+#
+# Usage in your .pre-commit-config.yaml:
+#
+#   repos:
+#     - repo: https://github.com/mick-gsk/drift-pre-commit
+#       rev: v1.0.0
+#       hooks:
+#         - id: drift-check
+
+- id: drift-check
+  name: Drift — architectural drift check
+  description: >
+    Detect architectural erosion from AI-generated code.
+    Runs 'drift check' to gate commits on drift score.
+  entry: drift
+  args: [check]
+  language: python
+  additional_dependencies: [drift-analyzer]
+  pass_filenames: false
+  types_or: [python, pyi]
+  minimum_pre_commit_version: '3.0.0'
+
+- id: drift-check-strict
+  name: Drift — strict architectural drift check
+  description: >
+    Like drift-check but fails on medium severity and above.
+    Recommended for teams adopting a stricter drift policy.
+  entry: drift
+  args: [check, --fail-on, medium]
+  language: python
+  additional_dependencies: [drift-analyzer]
+  pass_filenames: false
+  types_or: [python, pyi]
+  minimum_pre_commit_version: '3.0.0'
